@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nahid!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #09001f, #19004d, #001d40);
+    color: white;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+}
+
+.cake {
+    font-size: 100px;
+    animation: bounce 2s infinite;
+    filter: drop-shadow(0 0 20px #ff70d9);
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    margin: 20px 0;
+    background: linear-gradient(90deg, #ff55c8, #ffe66d, #50eaff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    font-size: 20px;
+    color: #e4dfff;
+    letter-spacing: 2px;
+}
+
+button {
+    margin-top: 30px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff38b8, #7c4dff);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff38b8;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    font-size: 55px;
+    animation: float 9s linear infinite;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px #ff55c8); }
+    to { filter: drop-shadow(0 0 25px #50eaff); }
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday Nahid!</h1>
+
+    <p>🎉 Wishing You A Day Full Of Happiness! 🎉</p>
+
+    <button onclick="celebrate()">🎁 Celebrate!</button>
+</div>
+
+<script>
+const emojis = ["🎈", "🎈", "🎈", "✨", "⭐"];
+
+emojis.forEach((emoji, i) => {
+    let balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerText = emoji;
+    balloon.style.left = (i * 20 + 5) + "%";
+    balloon.style.animationDelay = (i * 1.2) + "s";
+    document.body.appendChild(balloon);
+});
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let pieces = [];
+
+function celebrate() {
+    for (let i = 0; i < 200; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -20,
+            size: Math.random() * 8 + 4,
+            speed: Math.random() * 5 + 2,
+            color: `hsl(${Math.random()*360},100%,60%)`
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach((p, i) => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+        if (p.y > canvas.height) pieces.splice(i, 1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
